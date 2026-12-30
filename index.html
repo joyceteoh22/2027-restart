@@ -120,6 +120,7 @@ body[data-step=start] .back,body[data-step=start] .windows{visibility:hidden}bod
 .lockup .new,.lockup .new+small{background:var(--goldfill);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lockup .new{filter:drop-shadow(0 0 22px rgba(235,203,131,.45));animation:light 2.2s .5s both}
 @keyframes light{0%{opacity:.12}18%{opacity:.7}24%{opacity:.25}46%{opacity:.9}52%{opacity:.55}100%{opacity:1}}
+#inapp{margin-top:10px;text-shadow:0 0 6px #0c1734,0 0 10px #0c1734}#inapp .link{display:inline-block;color:var(--champagne);font-size:16px}
 #start .sub{margin:26px 0 38px;font-size:clamp(18px,5vw,22px);line-height:1.75}
 #start .in{padding-bottom:9dvh}
 
@@ -303,6 +304,7 @@ dialog .cta{width:100%}
   <p class="sub" data-en="Leave the bad in 2026<br>Carry the good into 2027"><span class="nw">把不开心留在 2026</span><br><span class="nw">把美好带进 2027</span></p>
   <div class="stack"><button class="cta" data-go="worry" data-en="Begin my New Year reset">开始我的新年重启计划</button>
   <button class="link" data-go="final" data-en="Skip to the fireworks">直接看烟花</button></div>
+  <p class="hint" id="inapp" hidden><a class="link" id="outside"></a><br><span data-en="If nothing happens tap ⋯ or the share icon and open it in your browser">没反应的话 点角落的 ⋯ 或分享图标 选择用浏览器打开</span></p>
 </div></section>
 
 <section class="screen" id="worry"><div class="in">
@@ -1042,6 +1044,9 @@ $('save').onclick = async () => {
 };
 
 /* ================= 中文 / English ================= */
+/* Messenger、Instagram、TikTok、微信等 App 的内建浏览器可能没有声音 也可能不能下载：给玩家一个转去浏览器的入口 */
+const INAPP = /FBAN|FBAV|FB_IAB|Instagram|Barcelona|musical_ly|BytedanceWebview|TikTok|MicroMessenger|xhsdiscover|\bLine\//.test(navigator.userAgent), ANDROID = /Android/.test(navigator.userAgent), HERE = location.host+location.pathname;
+$('inapp').hidden = !INAPP; $('outside').href = ANDROID ? `intent://${HERE}#Intent;scheme=https;end` : `x-safari-https://${HERE}`;
 function paintLang(){
   const en = S.lang==='en'; document.documentElement.lang = en ? 'en' : 'zh-Hans';
   HAN = L('"LXGW WenKai","Kaiti SC","STKaiti","KaiTi",serif','"Nunito","LXGW WenKai","Avenir Next",sans-serif');
@@ -1049,6 +1054,7 @@ function paintLang(){
   document.querySelectorAll('[data-en-label]').forEach(e => { e.dataset.zhLabel ??= e.title; e.title = en ? e.dataset.enLabel : e.dataset.zhLabel; e.setAttribute('aria-label',e.title); });
   $('lang').textContent = en ? '中' : 'EN'; $('lang').setAttribute('aria-label',en ? '切换到中文' : 'Switch to English'); $('lang').lang = en ? 'zh-Hans' : 'en';
   text.maxLength = L(80,140); text.placeholder = L('例如：希望今年的我 比去年更快乐……','I hope this year is happier than the last');
+  $('outside').textContent = L(`没有声音？用${ANDROID ? '浏览器' : ' Safari '}打开`,`No sound? Open in ${ANDROID ? 'your browser' : 'Safari'}`);
   $('who').placeholder = L('写上你的名字','Your name'); $('cardImg').alt = L('我的 2027 新年纪念卡','My 2027 New Year card');
   $('penText').maxLength = L(8,16); $('penText').placeholder = L('最多 8 个字','Up to 16 letters'); $('penText').setAttribute('aria-label',L('我的愿望','My wish'));
   $('windows').setAttribute('aria-label',L(`第 ${STAGE[S.step]} 阶段，共 4 个阶段`,`Stage ${STAGE[S.step]} of 4`)); $('saveTip').textContent = saveHint();
