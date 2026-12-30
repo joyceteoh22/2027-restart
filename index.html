@@ -1054,7 +1054,7 @@ function paintLang(){
   document.querySelectorAll('[data-en-label]').forEach(e => { e.dataset.zhLabel ??= e.title; e.title = en ? e.dataset.enLabel : e.dataset.zhLabel; e.setAttribute('aria-label',e.title); });
   $('lang').textContent = en ? '中' : 'EN'; $('lang').setAttribute('aria-label',en ? '切换到中文' : 'Switch to English'); $('lang').lang = en ? 'zh-Hans' : 'en';
   text.maxLength = L(80,140); text.placeholder = L('例如：希望今年的我 比去年更快乐……','I hope this year is happier than the last');
-  $('outside').textContent = L(`没有声音？用${ANDROID ? '浏览器' : ' Safari '}打开`,`No sound? Open in ${ANDROID ? 'your browser' : 'Safari'}`);
+  $('outside').textContent = L('没有声音？用浏览器打开','No sound? Open in your browser');
   $('who').placeholder = L('写上你的名字','Your name'); $('cardImg').alt = L('我的 2027 新年纪念卡','My 2027 New Year card');
   $('penText').maxLength = L(8,16); $('penText').placeholder = L('最多 8 个字','Up to 16 letters'); $('penText').setAttribute('aria-label',L('我的愿望','My wish'));
   $('windows').setAttribute('aria-label',L(`第 ${STAGE[S.step]} 阶段，共 4 个阶段`,`Stage ${STAGE[S.step]} of 4`)); $('saveTip').textContent = saveHint();
