@@ -24,6 +24,7 @@
 }
 *{box-sizing:border-box;margin:0}
 html{font-synthesis:none}
+#text{word-break:keep-all;overflow-wrap:anywhere}
 html,body{height:100%;overflow:hidden;background:var(--midnight);overscroll-behavior:none}
 body{color:var(--white);font:400 16px/1.7 var(--han);word-break:keep-all;overflow-wrap:break-word;
   -webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
@@ -934,7 +935,9 @@ async function renderCard(){
   const left26 = regrets(), wishes = S.wishes.map(i => [i,wishText(i)]), sample = msg+who+left26.join('')+wishes.map(w => w[1]).join('')+'写给年的自己不再带走这些留在了';
   if (!truckImg) { truckImg = new Image(); truckImg.src = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(truckSVG(7)
     .replace(/class="slip no"/g,'opacity="0"').replace('class="tarp"','display="none"').replace('class="beam"','opacity=".8"')); }
-  await Promise.race([Promise.all([truckImg.decode().catch(() => {}),...(document.fonts ? [['400 100px "Yeseva One"','2027 HELLO'],['400 60px "Long Cang"',sample],['400 40px "LXGW WenKai"',sample],['700 40px "LXGW WenKai"',sample],['500 30px "Fredoka"','JOY.GENAI']].map(([f,t]) => document.fonts.load(f,t).catch(() => {})) : [])]),new Promise(r => setTimeout(r,2500))]);
+  let late = false; const ready = Promise.all([truckImg.decode().catch(() => {}),...(document.fonts ? [['400 100px "Yeseva One"','2027 HELLO'],['400 60px "Long Cang"',sample],['400 40px "LXGW WenKai"',sample],['700 40px "LXGW WenKai"',sample],['500 30px "Fredoka"','JOY.GENAI']].map(([f,t]) => document.fonts.load(f,t).catch(() => {})) : [])]);
+  ready.then(() => { if (late && run===cardRun) renderCard(); });  // 网速慢时先用备用字体画，字体到了再重画
+  await Promise.race([ready,new Promise(r => setTimeout(() => { late = true; r(); },2500))]);
   if (run!==cardRun) return;
   const c = mk(1080,1920), g = c.getContext('2d'), X = 540; g.drawImage(cardBase ||= cardBackground(),0,0);
   g.textBaseline = 'alphabetic'; g.textAlign = 'center';
