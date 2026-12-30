@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101D39">
-<meta name="description" content="把不开心留在 2026，把美好带进 2027 · JOY.GENAI 新年互动小游戏">
+<meta name="description" content="把不开心留在 2026 把美好带进 2027 · JOY.GENAI 新年互动小游戏">
 <title>2026 RESET · 2027 RESTART</title>
 <!-- 免费字体；离线或加载失败时自动改用系统宋体，不影响游戏 -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..800&family=Fredoka:wght@500&family=Long+Cang&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Fredoka:wght@500&family=Long+Cang&display=swap">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css">
 <style>
 :root{
   --midnight:#101D39; --navy:#162744; --champagne:#EBCB83; --gold:#D6AC59; --white:#FFFFFF;
   --mist:#C3CEE4;
-  --latin:"Bodoni Moda","Didot","Bodoni 72","LXGW WenKai","Kaiti SC",serif;
+  --latin:"Yeseva One","Georgia","LXGW WenKai","Kaiti SC",serif;
   --han:"LXGW WenKai","Kaiti SC","STKaiti","KaiTi",serif;
   --round:"Fredoka","Arial Rounded MT Bold","Quicksand",sans-serif;
   --goldfill:linear-gradient(170deg,#FFF3CF 0%,#EBCB83 38%,#D6AC59 72%,#F3DDA4 100%);
@@ -23,6 +23,7 @@
   --bar:calc(56px + env(safe-area-inset-top));
 }
 *{box-sizing:border-box;margin:0}
+html{font-synthesis:none}
 html,body{height:100%;overflow:hidden;background:var(--midnight);overscroll-behavior:none}
 body{color:var(--white);font:400 16px/1.7 var(--han);word-break:keep-all;overflow-wrap:break-word;
   -webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
@@ -104,7 +105,7 @@ body[data-step=start] .back,body[data-step=start] .windows{visibility:hidden}bod
 .lockup{display:inline-grid;grid-template-columns:auto auto;column-gap:.17em;align-items:baseline;justify-items:start;
   font:600 min(18.4vw,15dvh,118px)/1.04 var(--latin);letter-spacing:-.02em}
 .lockup small{font-size:.45em;font-weight:500;letter-spacing:.02em}
-.lockup .old{color:transparent;-webkit-text-stroke:1px rgba(195,206,228,.75)}
+.lockup .old{color:transparent;-webkit-text-stroke:1.6px rgba(214,224,243,.92)}
 .lockup .old+small{color:var(--mist)}
 .lockup .new,.lockup .new+small{background:var(--goldfill);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lockup .new{filter:drop-shadow(0 0 22px rgba(235,203,131,.45));animation:light 2.2s .5s both}
@@ -208,7 +209,7 @@ dialog input{width:100%;margin-bottom:22px;padding:8px 4px;text-align:center;out
 /* ---------- 倒数 ---------- */
 #night .in{height:100%;min-height:440px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding-top:4dvh}
 .year{font:700 min(39vw,27dvh,236px)/.95 var(--latin);white-space:nowrap;letter-spacing:-.035em}
-#night .year{color:rgba(235,203,131,.06);-webkit-text-stroke:1.5px rgba(235,203,131,.72);filter:drop-shadow(0 0 26px rgba(235,203,131,.25))}
+#night .year{color:rgba(235,203,131,.06);-webkit-text-stroke:2px rgba(235,203,131,.95);filter:drop-shadow(0 0 26px rgba(235,203,131,.25))}
 #night .title,#night .year,#ignite{transition:opacity .5s}
 #ignite{font-size:20px;min-height:68px;padding:18px 32px}
 .counting .title,.counting .year,.counting #ignite{opacity:0;visibility:hidden}
@@ -288,14 +289,14 @@ dialog .cta{width:100%}
 <main>
 <section class="screen" id="start"><div class="in">
   <h1 class="lockup" tabindex="-1"><span class="old">2026</span><small>RESET</small><span class="new">2027</span><small>RESTART</small></h1>
-  <p class="sub"><span class="nw">「把不开心留在 2026，</span><br><span class="nw">把美好带进 2027」</span></p>
+  <p class="sub"><span class="nw">把不开心留在 2026</span><br><span class="nw">把美好带进 2027</span></p>
   <div class="stack"><button class="cta" data-go="worry">开始我的新年重启计划</button>
   <button class="link" data-go="final">直接看烟花</button></div>
 </div></section>
 
 <section class="screen" id="worry"><div class="in">
   <h2 class="title" tabindex="-1">LET IT GO</h2>
-  <p class="lead">「有些事情，<span class="nw">不需要继续带着走」</span></p>
+  <p class="lead">有些事情 <span class="nw">不需要继续带着走</span></p>
   <div class="deck" id="deck"></div>
   <button class="tray" id="bin" aria-label="垃圾车"></button>
   <p id="binHint" role="status"></p>
@@ -303,29 +304,29 @@ dialog .cta{width:100%}
 </div></section>
 
 <section class="screen" id="released"><div class="in">
-  <h2 class="verse" tabindex="-1" style="font-weight:600">「有些事情，<br><span class="nw">不需要继续带着走」</span></h2>
-  <p class="verse">「谢谢 2026 的经历，<br><span class="nw">现在让我们轻装前进」</span></p>
-  <button class="cta" data-go="wish" style="margin-top:44px">继续，迎接 2027</button>
+  <h2 class="verse" tabindex="-1" style="font-weight:600">有些事情<br><span class="nw">不需要继续带着走</span></h2>
+  <p class="verse">谢谢 2026 的经历<br><span class="nw">现在让我们轻装前进</span></p>
+  <button class="cta" data-go="wish" style="margin-top:44px">继续 迎接 2027</button>
 </div></section>
 
 <section class="screen" id="wish"><div class="in">
   <h2 class="title" tabindex="-1">WELCOME<br>NEW BEGINNINGS</h2>
-  <p class="lead">「新的一年，<span class="nw">你最希望拥有些什么？」</span></p>
+  <p class="lead">新的一年 <span class="nw">你最希望拥有些什么？</span></p>
   <div class="lamps" id="wishes"></div>
   <p id="wishCount" role="status"></p>
   <div class="stack" style="gap:4px"><button class="cta" id="pack">放飞我的愿望灯</button><button class="link" data-go="letter">跳过这一步</button></div>
 </div></section>
 
 <section class="screen" id="gift"><div id="aloft"></div><div class="in">
-  <div class="after"><h2 class="verse" tabindex="-1" style="font-weight:600;margin-bottom:34px">「愿你在新的一年，<br><span class="nw">拥有更多值得期待</span><span class="nw">的事情」</span></h2>
+  <div class="after"><h2 class="verse" tabindex="-1" style="font-weight:600;margin-bottom:34px">愿你在新的一年<br><span class="nw">拥有更多值得期待</span><span class="nw">的事情</span></h2>
   <button class="cta" data-go="letter">写给 2027 年的自己</button></div>
 </div></section>
 
 <section class="screen" id="letter"><div class="in">
   <h2 class="title" tabindex="-1">A LETTER TO<br>MY FUTURE SELF</h2>
-  <p class="lead">「给未来的自己，<span class="nw">留下一句话」</span></p>
+  <p class="lead">给未来的自己 <span class="nw">留下一句话</span></p>
   <div class="letter"><label for="text">2027 年的我：</label>
-    <textarea id="text" maxlength="80" placeholder="例如：希望今年的我，比去年更快乐……"></textarea>
+    <textarea id="text" maxlength="80" placeholder="例如：希望今年的我 比去年更快乐……"></textarea>
     <div class="end"><button class="link" id="undo" hidden>换回我写的</button><span id="tip" role="status"></span><span id="len"></span></div></div>
   <div class="stack"><button class="ghost" id="bless">帮我写一句祝福</button><button class="cta" id="keep">收藏我的 2027 祝福</button><button class="link" data-go="night">跳过这一步</button></div>
 </div></section>
@@ -334,14 +335,14 @@ dialog .cta{width:100%}
   <h2 class="title" tabindex="-1">ARE YOU READY<br>FOR 2027?</h2>
   <div class="year" aria-hidden="true">2027</div>
   <div id="num" role="timer" aria-live="assertive"></div>
-  <div class="stack" style="gap:6px"><button class="cta" id="ignite"><span class="nw"><svg class="tw" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3c2 14 7 19 21 21-14 2-19 7-21 21-2-14-7-19-21-21 14-2 19-7 21-21z"/></svg>点亮我的 2027<svg class="tw" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3c2 14 7 19 21 21-14 2-19 7-21 21-2-14-7-19-21-21 14-2 19-7 21-21z"/></svg></span></button><button class="link" data-go="final">跳过倒数，直接看烟花</button></div>
+  <div class="stack" style="gap:6px"><button class="cta" id="ignite"><span class="nw"><svg class="tw" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3c2 14 7 19 21 21-14 2-19 7-21 21-2-14-7-19-21-21 14-2 19-7 21-21z"/></svg>点亮我的 2027<svg class="tw" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3c2 14 7 19 21 21-14 2-19 7-21 21-2-14-7-19-21-21 14-2 19-7 21-21z"/></svg></span></button><button class="link" data-go="final">跳过倒数 直接看烟花</button></div>
 </div></section>
 
 <section class="screen" id="final"><div class="in">
   <h2 tabindex="-1"><span class="hello late">HELLO</span><span class="year">2027</span></h2>
-  <p class="big late" style="--d:1">「2027 年，<span class="nw">一定会越来越好」</span></p>
-  <p class="late" style="--d:2">「愿你：<br><span class="nw">有钱花，有人爱，</span><span class="nw">有健康，有期待</span><br><span class="nw">所求皆有回应，</span><span class="nw">所行皆有收获」</span></p>
-  <p class="soft late" style="--d:3">「过去的，就让它过去<br>新的故事，现在开始」</p>
+  <p class="big late" style="--d:1">2027 年 <span class="nw">一定会越来越好</span></p>
+  <p class="late" style="--d:2">愿你：<br><span class="nw">有钱花 有人爱 </span><span class="nw">有健康 有期待</span><br><span class="nw">所求皆有回应 </span><span class="nw">所行皆有收获</span></p>
+  <p class="soft late" style="--d:3">过去的 就让它过去<br>新的故事 现在开始</p>
   <p class="sign late" style="--d:4">HAPPY NEW YEAR 2027<br><span class="joy">JOY.GENAI</span></p>
   <div class="late" style="--d:4"><button class="cta" data-go="card">生成我的 2027 纪念卡</button></div>
 </div></section>
@@ -351,7 +352,7 @@ dialog .cta{width:100%}
   <div class="stack"><h2 class="nw" tabindex="-1" style="font-size:20px;font-weight:600;color:var(--champagne)">我的 2027 纪念卡</h2>
     <div class="name"><label for="who">名字</label><input id="who" maxlength="14" placeholder="写上你的名字" autocomplete="given-name" enterkeyhint="done"></div>
     <button class="cta" id="save">下载我的 2027 纪念卡</button>
-    <p class="hint" id="saveTip" role="status">手机上也可以长按卡片，保存到相册</p>
+    <p class="hint" id="saveTip" role="status">手机上也可以长按卡片 保存到相册</p>
     <button class="ghost" id="again">重新玩一次</button></div>
 </div></div></section>
 </main>
@@ -361,7 +362,7 @@ dialog .cta{width:100%}
   <linearGradient id="unlit" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3a5388" stop-opacity=".75"/><stop offset="1" stop-color="#16264c" stop-opacity=".9"/></linearGradient>
   <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E4553A"/><stop offset=".42" stop-color="#F59A4B"/><stop offset=".8" stop-color="#FFD888"/><stop offset="1" stop-color="#FFF6D6"/></linearGradient></defs></svg>
 
-<dialog id="pen"><form method="dialog"><p>写下你的愿望，点亮这盏灯</p><input id="penText" maxlength="8" aria-label="我的愿望" placeholder="最多 8 个字" enterkeyhint="done" autocomplete="off"><div class="stack"><button class="cta" value="ok">点亮</button><button class="link" value="" type="button" id="penNo">先不写</button></div></form></dialog>
+<dialog id="pen"><form method="dialog"><p>写下你的愿望 点亮这盏灯</p><input id="penText" maxlength="8" aria-label="我的愿望" placeholder="最多 8 个字" enterkeyhint="done" autocomplete="off"><div class="stack"><button class="cta" value="ok">点亮</button><button class="link" value="" type="button" id="penNo">先不写</button></div></form></dialog>
 <dialog id="ask"><p>要重新开始吗？<br>已选的卡片和写下的话会清空</p><div class="stack"><button class="cta" id="yes">重新开始</button><button class="link" id="no">继续现在的进度</button></div></dialog>
 
 <script>
@@ -407,7 +408,7 @@ const truckSVG = (slips,extra='') => `<svg xmlns="http://www.w3.org/2000/svg" vi
   <path d="M300 68h9M301 71.500h9" stroke="#6b4c1d" stroke-width="1.100"/><circle cx="305" cy="80" r="5.200" fill="url(#tc)"/><circle cx="305" cy="80" r="3.500" fill="#FFFBE3"/>
   <rect x="236" y="89" width="80" height="6.500" rx="3" fill="url(#tc)"/><path d="M24 94h290v5H24z" fill="#0a1228"/><rect x="134" y="95" width="74" height="13" rx="4" fill="url(#tb)" stroke="#7d97cd" stroke-width=".6"/><path d="M14 80l8-1 2 13h-8z" fill="#D92A22"/><path d="M15 82l6-.7" stroke="#FFB59E" stroke-width="1.200"/>
   ${[62,104,268].map(x => `<path d="M${x-20} 99a20 20 0 0 1 40 0" fill="#070d20"/><g class="wheel"><circle cx="${x}" cy="104" r="16" fill="url(#tr)"/><circle cx="${x}" cy="104" r="14.800" fill="none" stroke="#5a6a90" stroke-width="1.100" stroke-dasharray="1.500 1.800"/><circle cx="${x}" cy="104" r="9.200" fill="url(#tc)"/><circle cx="${x}" cy="104" r="7.600" fill="#26365f"/>${[0,60,120,180,240,300].map(d => `<path d="M${x-1.4} 97.500h2.800l1 6h-4.800z" fill="url(#tg)" transform="rotate(${d} ${x} 104)"/>`).join('')}<circle cx="${x}" cy="104" r="2.600" fill="url(#tg)" stroke="#6b4c1d" stroke-width=".5"/></g>`).join('')}${extra}</svg>`;
-const BLESS = ['愿家人平安健康，自己也好好生活','希望努力的事情，都慢慢有了结果','愿新的一年，有钱花，有人爱，有健康，有期待','不再委屈自己，勇敢追求想要的生活','愿每一天都有小确幸，每一年都有新收获','2027，请让我活得更加自在、从容和快乐'];
+const BLESS = ['愿家人平安健康 自己也好好生活','希望努力的事情 都慢慢有了结果','愿新的一年 有钱花 有人爱 有健康 有期待','不再委屈自己 勇敢追求想要的生活','愿每一天都有小确幸 每一年都有新收获','2027 请让我活得更加自在 从容和快乐'];
 const PREV = {worry:'start',released:'worry',wish:'worry',gift:'wish',letter:'wish',night:'letter',final:'night',card:'final'};
 const STAGE = {start:0,worry:1,released:1,wish:2,gift:2,letter:3,night:4,final:4,card:4};
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -418,10 +419,12 @@ const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
 const KEY = 'joy-reset-2027';
 const ids = (a,n) => Array.isArray(a) ? [...new Set(a)].filter(i => Number.isInteger(i) && i>=0 && i<n) : [];
 const str = (s,n) => typeof s==='string' ? s.slice(0,n) : '';
+/* 文案规则：不用逗号、顿号、句号，停顿用空格；问号和感叹号保留 */
+const plain = t => t.replace(/[，,。、；]+/g,' ').replace(/\s+/g,' ').trim();
 function clean(o){
   o = o && typeof o==='object' ? o : {};
   return {step: o.step in PREV ? o.step : 'start', cleared: ids(o.cleared,12), wishes: ids(o.wishes,11).filter(i => i!==10 || str(o.own,8)).slice(0,5), own: str(o.own,8), mine: (Array.isArray(o.mine) ? o.mine : []).map(m => str(m,10)).filter(Boolean).slice(0,3),
-    letter: str(o.letter,80), draft: str(o.draft,80), name: str(o.name,14), music: o.music!==false, sfx: o.sfx!==false};
+    letter: BLESS.includes(plain(str(o.letter,80))) ? plain(o.letter) : str(o.letter,80), draft: str(o.draft,80), name: str(o.name,14), music: o.music!==false, sfx: o.sfx!==false};
 }
 let S;
 try { S = clean(JSON.parse(localStorage.getItem(KEY))); } catch { S = clean(); }
@@ -736,7 +739,7 @@ function go(name, quiet){
   if (name==='wish') paintWishes();
   if (name==='gift') paintAloft();
   if (name==='letter') paintLetter();
-  if (name==='card') { $('who').value = S.name; $('saveTip').textContent = '手机上也可以长按卡片，保存到相册'; renderCard(); }
+  if (name==='card') { $('who').value = S.name; $('saveTip').textContent = '手机上也可以长按卡片 保存到相册'; renderCard(); }
   if (!quiet) $(name).querySelector('[tabindex="-1"]').focus({preventScroll:true});
 }
 document.addEventListener('click', e => { audio(); const b = e.target.closest('[data-go]'); if (b) { play('tap'); go(b.dataset.go); } });
@@ -804,7 +807,7 @@ function paintWorries(){
   cards.forEach((b,i) => { const gone = S.cleared.includes(i); b.classList.toggle('gone',gone); b.classList.toggle('sel',armed.has(i)); b.style.opacity = ''; b.setAttribute('aria-pressed',armed.has(i)); b.setAttribute('aria-label',WORRIES[i]+(gone?'，已放下，点一下可以取回':'')); });
   $('binCount').textContent = n ? `已装上车 ${n} 项` : '2026 烦恼专车';
   bin.querySelectorAll('.slip').forEach((s,i) => s.classList.toggle('no',i>=n)); bin.setAttribute('aria-label',`垃圾车，已装 ${n} 项`);
-  $('binHint').textContent = armed.size ? `点垃圾车，丢上选中的 ${armed.size} 张` : n ? '点空位可以拿回卡片' : '把卡片拖上车，或先点卡片再点车';
+  $('binHint').textContent = armed.size ? `点垃圾车 丢上选中的 ${armed.size} 张` : n ? '点空位可以拿回卡片' : '把卡片拖上车 或先点卡片再点车';
   $('purge').classList.toggle('off',!n);
 }
 bin.onclick = () => { if (armed.size) discard([...armed]); else play('no'); };
@@ -823,7 +826,7 @@ $('purge').onclick = () => {
 const lamps = [...WISHES,''].map((w,i) => {
   const b = document.createElement('button'); b.className = 'lantern'; b.style.setProperty('--i',i); b.innerHTML = lampHTML(i); b.lastChild.textContent = w;
   b.onclick = () => { const on = S.wishes.includes(i);
-    if (!on && S.wishes.length>=5) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); play('no'); $('wishCount').textContent = '最多点亮 5 盏，可以先熄灭一盏'; return; }
+    if (!on && S.wishes.length>=5) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); play('no'); $('wishCount').textContent = '最多点亮 5 盏 可以先熄灭一盏'; return; }
     if (i===OWN && !on) { $('penText').value = S.own; $('pen').showModal(); return; }
     S.wishes = on ? S.wishes.filter(x => x!==i) : [...S.wishes,i]; play(on?'tap':'orb'); if (!on) spark(b); save(); paintWishes(); };
   $('wishes').append(b); return b;
@@ -834,7 +837,7 @@ $('penNo').onclick = () => $('pen').close();
 function paintWishes(){
   const n = S.wishes.length; lamps[OWN].lastChild.textContent = S.own || '自己写';
   lamps.forEach((b,i) => { b.classList.remove('shake'); b.classList.toggle('lit',S.wishes.includes(i)); b.setAttribute('aria-pressed',S.wishes.includes(i)); });
-  $('wishCount').textContent = `已点亮 ${n} / 5 盏` + (n<3 ? `，再点亮 ${3-n} 盏就可以放飞` : ''); $('pack').disabled = n<3;
+  $('wishCount').textContent = `已点亮 ${n} / 5 盏` + (n<3 ? ` 再点亮 ${3-n} 盏就可以放飞` : ''); $('pack').disabled = n<3;
 }
 /* 灯从原来的位置升上夜空 */
 function paintAloft(from){
@@ -859,11 +862,11 @@ $('bless').onclick = () => { if (S.letter.trim() && !BLESS.includes(S.letter)) S
   S.letter = pick(BLESS.filter(b => b!==S.letter)); save(); play('orb'); paintLetter(); };
 $('undo').onclick = () => { S.letter = S.draft; S.draft = ''; save(); paintLetter(); };
 $('keep').onclick = () => {
-  if (!S.letter.trim()) { play('no'); $('tip').textContent = '先写一句，或让我帮你写'; text.focus(); return; }
+  if (!S.letter.trim()) { play('no'); $('tip').textContent = '先写一句 或让我帮你写'; text.focus(); return; }
   $('letter').classList.add('busy'); play('clear');
   const r = text.getBoundingClientRect(), g = mk(1,1).getContext('2d'), font = '400 20px "LXGW WenKai","Kaiti SC",serif'; g.font = font;
   dissolve(wrap(g,S.letter,r.width),r,font,42,0,650); text.value = '';
-  $('tip').textContent = '已收藏，会印在你的纪念卡上';
+  $('tip').textContent = '已收藏 会印在你的纪念卡上';
   after(2300,() => go('night'));
 };
 
@@ -882,7 +885,7 @@ $('ignite').onclick = () => {
 };
 
 /* ================= 纪念卡：直接用 Canvas 绘制 1080×1920，比网页截图更清晰，也不需要外部程序库 ================= */
-const LATIN = '"Bodoni Moda","Didot","Bodoni 72","Songti SC",serif', HAN = '"LXGW WenKai","Kaiti SC","STKaiti","KaiTi",serif';
+const LATIN = '"Yeseva One","Georgia",serif', HAN = '"LXGW WenKai","Kaiti SC","STKaiti","KaiTi",serif';
 function wrap(c,s,max){
   let parts = s.trim().replace(/\s+/g,' ').match(/[!-~]+|\s|[^!-~\s][，。！？、；：”」』）…]*/gu) || [];
   parts = parts.flatMap(p => c.measureText(p).width>max ? [...p] : [p]);
@@ -927,23 +930,23 @@ function cardBackground(){
 }
 let truckImg;
 async function renderCard(){
-  const run = ++cardRun, msg = S.letter.trim().replace(/。$/,'') || '2027 年，一定会越来越好', who = S.name.trim(), BRUSH = msg.length>36 || msg.includes('以') ? HAN : '"Long Cang","LXGW WenKai","Kaiti SC",cursive', ROUND = '"Fredoka","Arial Rounded MT Bold",sans-serif';
+  const run = ++cardRun, msg = plain(S.letter).replace(/(\d) (?=[年月日岁])/g,'$1\u00a0') || '2027\u00a0年 一定会越来越好', who = S.name.trim(), BRUSH = msg.length>36 || msg.includes('以') ? HAN : '"Long Cang","LXGW WenKai","Kaiti SC",cursive', ROUND = '"Fredoka","Arial Rounded MT Bold",sans-serif';
   const left26 = regrets(), wishes = S.wishes.map(i => [i,wishText(i)]), sample = msg+who+left26.join('')+wishes.map(w => w[1]).join('')+'写给年的自己不再带走这些留在了';
   if (!truckImg) { truckImg = new Image(); truckImg.src = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(truckSVG(7)
     .replace(/class="slip no"/g,'opacity="0"').replace('class="tarp"','display="none"').replace('class="beam"','opacity=".8"')); }
-  await Promise.race([Promise.all([truckImg.decode().catch(() => {}),...(document.fonts ? [['700 100px "Bodoni Moda"','2027 HELLO'],['400 60px "Long Cang"',sample],['400 40px "LXGW WenKai"',sample],['700 40px "LXGW WenKai"',sample],['500 30px "Fredoka"','JOY.GENAI']].map(([f,t]) => document.fonts.load(f,t).catch(() => {})) : [])]),new Promise(r => setTimeout(r,2500))]);
+  await Promise.race([Promise.all([truckImg.decode().catch(() => {}),...(document.fonts ? [['400 100px "Yeseva One"','2027 HELLO'],['400 60px "Long Cang"',sample],['400 40px "LXGW WenKai"',sample],['700 40px "LXGW WenKai"',sample],['500 30px "Fredoka"','JOY.GENAI']].map(([f,t]) => document.fonts.load(f,t).catch(() => {})) : [])]),new Promise(r => setTimeout(r,2500))]);
   if (run!==cardRun) return;
   const c = mk(1080,1920), g = c.getContext('2d'), X = 540; g.drawImage(cardBase ||= cardBackground(),0,0);
   g.textBaseline = 'alphabetic'; g.textAlign = 'center';
   const glow = (col,b,y=0) => { g.shadowColor = col; g.shadowBlur = b; g.shadowOffsetY = y; };
   /* 标题 */
-  g.font = `700 350px ${LATIN}`; glow('rgba(6,12,32,.95)',50,10); g.fillStyle = '#EBCB83'; g.fillText('2027',X-6,432,900); glow('rgba(255,205,120,.45)',30); g.fillStyle = goldFill(g,170,265); g.fillText('2027',X-6,432,900);
-  glow('rgba(6,12,32,.95)',16); g.font = `500 62px ${LATIN}`; g.fillStyle = '#FFF1C9'; g.fillText('HELLO NEW YEAR',X,526);
+  g.font = `400 350px ${LATIN}`; glow('rgba(6,12,32,.95)',50,10); g.fillStyle = '#EBCB83'; g.fillText('2027',X-6,432,900); glow('rgba(255,205,120,.45)',30); g.fillStyle = goldFill(g,170,265); g.fillText('2027',X-6,432,900);
+  glow('rgba(6,12,32,.95)',16); g.font = `400 62px ${LATIN}`; g.fillStyle = '#FFF1C9'; g.fillText('HELLO NEW YEAR',X,526);
   /* 祝福：在标题与愿望灯之间垂直居中 */
   const zone = [570, wishes.length>3 ? 905 : wishes.length ? 975 : 1180];
-  /* 长句或含「以」时用楷体：龙藏体的小字和「以」不好认；先按标点分句排行，整句放不下才逐字换行；字号从大到小，直到放得下 */
-  const units = msg.match(/[^，。！？；、…]+[，。！？；、…]*/g) || [msg];
-  const tooWide = w => units.some(u => g.measureText(u.trim()).width>w), lay = w => { if (tooWide(w)) return wrap(g,msg,w); const o = ['']; for (const u of units) { if (o.at(-1) && g.measureText(o.at(-1)+u).width>w) o.push(u.trim()); else o[o.length-1] += u; } return o; };
+  /* 长句或含「以」时用楷体：龙藏体的小字和「以」不好认；先按空格分句排行，整句放不下才逐字换行；字号从大到小，直到放得下 */
+  const units = msg.split(' ');
+  const tooWide = w => units.some(u => g.measureText(u.trim()).width>w), lay = w => { if (tooWide(w)) return wrap(g,msg,w); const o = ['']; for (const u of units) { if (o.at(-1) && g.measureText(o.at(-1)+' '+u).width>w) o.push(u); else o[o.length-1] += (o.at(-1) ? ' ' : '')+u; } return o; };
   let fs = BRUSH===HAN ? 78 : 100, lh, lines; do { fs -= 4; lh = fs*(BRUSH===HAN?1.36:1.2); g.font = `400 ${fs}px ${BRUSH}`; lines = lay(840); } while (fs>60 && tooWide(840) || fs>40 && 66+lines.length*lh>zone[1]-zone[0]);
   for (let w=840;w>300;w-=20) { const t = lay(w); if (t.length>lines.length || tooWide(w) && !tooWide(840)) break; lines = t; }  // 行数不变下收窄，让每行长度平均
   let y = zone[0]+Math.max(0,(zone[1]-zone[0]-66-lines.length*lh)/2);
@@ -954,10 +957,10 @@ async function renderCard(){
   wishes.forEach(([i,t],k) => { g.save(); g.translate(...spots[k]); g.rotate([.03,-.035,.04,-.03,.035][k]); lantern(g,0,0,wishes.length>3?262:292,i,t); g.restore(); });
   /* 带着 2026 离开的车 */
   if (left26.length) {
-    g.drawImage(truckImg,610,GROUND-122,330,128); g.font = `700 34px ${LATIN}`; g.fillStyle = '#FFF1C9'; g.fillText('2026',741,GROUND-43);
+    g.drawImage(truckImg,610,GROUND-122,330,128); g.font = `400 34px ${LATIN}`; g.fillStyle = '#FFF1C9'; g.fillText('2026',741,GROUND-43);
     g.font = `400 32px ${HAN}`; g.fillStyle = '#EBCB83';     const size = left26.length>10 ? 27 : 33, gap = 34; g.font = `400 ${size}px ${HAN}`; const rows = [[]]; let w = 0;
     left26.forEach(t => { const iw = g.measureText(t).width; if (w && w+gap+iw>850) { rows.push([]); w = 0; } rows.at(-1).push([t,iw]); w += iw+(w?gap:0); });
-    g.textAlign = 'left'; g.fillStyle = '#C3CEE4'; const rh = size*1.52, oy = Math.max(0,(200-70-rows.length*rh)/2); g.textAlign = 'center'; g.font = `400 32px ${HAN}`; g.fillStyle = '#EBCB83'; g.fillText('这些，留在了 2026',X,GROUND+66+oy); g.textAlign = 'left'; g.font = `400 ${size}px ${HAN}`; g.fillStyle = '#C3CEE4'; rows.forEach((row,i) => { let x = X-(row.reduce((s,a) => s+a[1],0)+gap*(row.length-1))/2; row.forEach(([t,iw]) => { g.fillText(t,x,GROUND+120+oy+i*rh); x += iw+gap; }); }); g.textAlign = 'center';
+    g.textAlign = 'left'; g.fillStyle = '#C3CEE4'; const rh = size*1.52, oy = Math.max(0,(200-70-rows.length*rh)/2); g.textAlign = 'center'; g.font = `400 32px ${HAN}`; g.fillStyle = '#EBCB83'; g.fillText('这些 留在了 2026',X,GROUND+66+oy); g.textAlign = 'left'; g.font = `400 ${size}px ${HAN}`; g.fillStyle = '#C3CEE4'; rows.forEach((row,i) => { let x = X-(row.reduce((s,a) => s+a[1],0)+gap*(row.length-1))/2; row.forEach(([t,iw]) => { g.fillText(t,x,GROUND+120+oy+i*rh); x += iw+gap; }); }); g.textAlign = 'center';
   }
   g.font = `500 25px ${ROUND}`; g.fillStyle = '#EBCB83'; if ('letterSpacing' in g) g.letterSpacing = '2px'; g.fillText('JOY.GENAI',X+1,1836); if ('letterSpacing' in g) g.letterSpacing = '0px';
   g.strokeStyle = 'rgba(235,203,131,.95)'; g.lineWidth = 3; plaque(g,34,34,1012,1852,46); g.stroke(); g.strokeStyle = 'rgba(235,203,131,.45)'; g.lineWidth = 1.5; plaque(g,48,48,984,1824,46); g.stroke();
@@ -967,9 +970,9 @@ let nameTimer; $('who').oninput = e => { S.name = e.target.value; save(); clearT
 $('who').onkeydown = e => { if (e.key==='Enter' && !e.isComposing) e.target.blur(); };
 $('save').onclick = async () => {
   clearTimeout(nameTimer); play('orb'); await renderCard();
-  cardCanvas.toBlob(b => { if (!b) { $('saveTip').textContent = '没能生成图片，请长按卡片保存'; return; }
+  cardCanvas.toBlob(b => { if (!b) { $('saveTip').textContent = '没能生成图片 请长按卡片保存'; return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'HELLO-2027.png'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href),60000);
-    $('saveTip').textContent = '已开始下载，没看到图片时请长按卡片保存'; },'image/png');
+    $('saveTip').textContent = '已开始下载 没看到图片时请长按卡片保存'; },'image/png');
 };
 
 /* ================= 启动 ================= */
@@ -980,7 +983,7 @@ if (location.hash==='#test') {
   const bad = clean({step:'x',cleared:[1,1,99,'a'],wishes:[0,1,2,3,4,5],letter:7}), g = mk(1,1).getContext('2d'); g.font = '40px serif';
   console.assert(bad.step==='start' && bad.cleared.join()==='1' && bad.wishes.length===5 && bad.letter==='','存档校验');
   console.assert(wrap(g,'愿家人平安健康，自己也好好生活。'.repeat(5),400).every(l => !/^[，。]/.test(l) && g.measureText(l).width<=440),'中文换行');
-  console.assert(!document.querySelector('main').textContent.includes('。') && !BLESS.join('').includes('。'),'句尾不放句号');
+  console.assert(!/[，。、「」]/.test(document.querySelector('main').textContent+BLESS.join('')),'文案不用逗号句号引号');
   console.assert(clean({wishes:[10,1]}).wishes.join()==='1' && clean({mine:['a','','b',5,'c','d']}).mine.length===3,'自填内容校验');
   console.assert(wrap(g,'a'.repeat(80),400).length>1 && clean(null).step==='start','长英文与空存档'); console.log('self-test done');
 }
