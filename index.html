@@ -433,18 +433,20 @@ const regrets = () => [...S.cleared.map(i => WORRIES[i]),...S.mine], wishText = 
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };  // 无痕模式可能禁用存储，游戏照常
 
 /* ================= 声音（全部即时合成，不需要音频文件） ================= */
-let ac, musicBus, sfxBus, noiseBuf, nextBar = 0, bar = 0, mood = .2;
+let ac, musicBus, sfxBus, noiseBuf, crackBuf, hymn, nextBar = 0, bar = 0, mood = .2;
 function audio(){
   if (!ac) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     ac = new AC();
-    const out = ac.createDynamicsCompressor(); out.connect(ac.destination);
+    const out = ac.createDynamicsCompressor(); out.threshold.value = -15; out.ratio.value = 6; out.attack.value = .005; out.release.value = .28; const master = ac.createGain(); master.gain.value = .84; out.connect(master).connect(ac.destination);
     musicBus = ac.createGain(); musicBus.gain.value = 0; musicBus.connect(out);
     sfxBus = ac.createGain(); sfxBus.gain.value = .8; sfxBus.connect(out);
     noiseBuf = ac.createBuffer(1, ac.sampleRate*2, ac.sampleRate);
     const d = noiseBuf.getChannelData(0); for (let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
     setTimeout(() => {  // 混响运算较重 等换页动画结束再加
+      crackBuf = ac.createBuffer(1, ac.sampleRate*2, ac.sampleRate);  // 火星噼啪：越来越稀的小爆点
+      const k = crackBuf.getChannelData(0); for (let n=0;n<260;n++) { const u = Math.random(), at = u*u*1.9*ac.sampleRate|0, a = (1-u)*rand(.25,1); for (let i=0;i<110 && at+i<k.length;i++) k[at+i] += (Math.random()*2-1)*a*Math.exp(-i/22); }
       const ir = ac.createBuffer(2, ac.sampleRate*2.6, ac.sampleRate);
       for (let c=0;c<2;c++){ const x = ir.getChannelData(c); for (let i=0;i<x.length;i++) x[i] = (Math.random()*2-1)*Math.pow(1-i/x.length,3); }
       const hall = bus => { const v = ac.createConvolver(); v.buffer = ir; const g = ac.createGain(); g.gain.value = .35; bus.connect(v).connect(g).connect(out); };
@@ -462,17 +464,17 @@ function tone(f,t,v,d,bus,type='sine',att=.006){
   o.connect(g).connect(bus); o.start(t); o.stop(t+att+d+.05); return o;
 }
 const bell = (f,t,v,d,bus) => { tone(f,t,v,d,bus); tone(f*2.76,t,v*.22,d*.35,bus); };
-function hiss(t,v,d,from,to,type='bandpass'){
+function hiss(t,v,d,from,to,type='bandpass',bus=sfxBus,att=Math.min(.12,d*.15)){
   const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-  s.buffer = noiseBuf; f.type = type; f.Q.value = .8;
+  s.buffer = noiseBuf; s.loop = true; f.type = type; f.Q.value = .8;
   f.frequency.setValueAtTime(from,t); f.frequency.exponentialRampToValueAtTime(to,t+d);
-  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v,t+Math.min(.12,d*.15)); g.gain.exponentialRampToValueAtTime(.0001,t+d);
-  s.connect(f).connect(g).connect(sfxBus); s.start(t,Math.random()*.5,d+.05);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v,t+att); g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  s.connect(f).connect(g).connect(bus); s.start(t,Math.random()*.5,d+.05);
 }
 const hz = m => 440*Math.pow(2,(m-69)/12);
 const CHORDS = [[41,57,60,64,67],[43,55,59,62,69],[40,55,59,62,67],[45,57,60,64,71]];
 function schedule(){
-  if (!S.music || ac.state!=='running') { nextBar = 0; return; }
+  if (!S.music || ac.state!=='running') { hush(); nextBar = 0; return; }
   if (nextBar < ac.currentTime) nextBar = ac.currentTime + .1;
   if (nextBar > ac.currentTime + .6) return;
   const beat = .8 - mood*.2, len = beat*4, ch = CHORDS[bar++ % 4], t = nextBar;
@@ -487,6 +489,25 @@ function schedule(){
   if (mood > .5) for (let i=0;i<4;i++) { const o = tone(95,t+i*beat,.3*mood,.24,musicBus); o.frequency.setValueAtTime(95,t+i*beat); o.frequency.exponentialRampToValueAtTime(42,t+i*beat+.16); }
   nextBar += len;
 }
+const drum = (t,v,bus,f=98) => { const o = tone(f*1.6,t,v,.75,bus,'sine',.004); o.frequency.setValueAtTime(f*1.6,t); o.frequency.exponentialRampToValueAtTime(f,t+.07); tone(f*2.4,t,v*.35,.22,bus,'triangle',.004); };
+/* 烟花主题曲：弦乐铺底、铜管旋律、定音鼓，约 16 秒；和弦一路往上走，最后落在明亮的 C 大调 */
+const HYMN_BAR = 1.65, HYMN = [[[41,53,57,60,65],[69,72]],[[43,55,59,62,67],[71,74]],[[40,55,59,64,67],[74,76]],[[45,57,60,64,69],[72,76]],[[41,57,60,65,69],[77,76]],[[43,55,62,67,71],[74,79]],[[36,55,60,64,67,72],[76,79,84]]];
+function anthem(t){
+  hush(); const bus = hymn = ac.createGain(); bus.gain.value = 1.5; bus.connect(musicBus);
+  const end = HYMN.length-1; nextBar = t+end*HYMN_BAR+6.2; bar = 0; setTimeout(() => { if (hymn===bus) hymn = null; },(end*HYMN_BAR+6.2)*1000);  // 平时的配乐让位，唱完再接回来
+  HYMN.forEach(([ch,mel],b) => { const at = t+b*HYMN_BAR, last = b===end, len = last ? 6 : HYMN_BAR, k = .62+.38*b/end;
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(700+b*260,at); lp.frequency.linearRampToValueAtTime(1500+b*420,at+len*.6); if (last) lp.frequency.linearRampToValueAtTime(700,at+len); lp.connect(bus);
+    ch.forEach((m,i) => [-7,7].forEach(c => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = hz(m); o.detune.value = c+i;
+      g.gain.setValueAtTime(0,at); g.gain.linearRampToValueAtTime(.05*k,at+(last?.12:.3)); g.gain.setValueAtTime(.05*k,at+len*(last?.35:.85)); g.gain.linearRampToValueAtTime(0,at+len*(last?1:1.25)); o.connect(g).connect(lp); o.start(at); o.stop(at+len*1.3); }));
+    tone(hz(ch[0]),at,.3*k,len*1.1,bus,'sine',.03); tone(hz(ch[0]+12),at,.12*k,len,bus,'triangle',.03);
+    mel.forEach((m,i) => { const st = at+i*(last ? .55 : len/2), d = last ? 5-i*.55 : len/2+.25, f = ac.createBiquadFilter(), g = ac.createGain(), vib = ac.createOscillator(), dep = ac.createGain(); f.type = 'lowpass'; f.frequency.setValueAtTime(900,st); f.frequency.linearRampToValueAtTime(2600+b*200,st+.14); f.frequency.linearRampToValueAtTime(1300,st+d);
+      g.gain.setValueAtTime(0,st); g.gain.linearRampToValueAtTime(.11*k,st+.07); g.gain.linearRampToValueAtTime(.075*k,st+d*.6); g.gain.linearRampToValueAtTime(0,st+d); f.connect(g).connect(bus); vib.frequency.value = 5.2; dep.gain.setValueAtTime(0,st); dep.gain.linearRampToValueAtTime(9,st+d*.7); vib.connect(dep); vib.start(st); vib.stop(st+d);
+      [[0,'sawtooth',-4],[0,'sawtooth',5],[-12,'triangle',0]].forEach(([oct,type,det]) => { const o = ac.createOscillator(); o.type = type; o.frequency.value = hz(m+oct); o.detune.value = det; dep.connect(o.detune); o.connect(f); o.start(st); o.stop(st+d+.02); }); bell(hz(m+12),st,.05*k,2,bus); });
+    drum(at,.42*k,bus); if (!last) { drum(at+len/2,.22*k,bus); if (b>2) drum(at+len*.75,.26*k,bus); }
+    if (b===end-1) for (let i=0;i<9;i++) drum(at+len*(.5+i/18),.08+i*.03,bus,110);
+    if (!b || last) hiss(at,last?.17:.12,last?4.5:2.6,9000,4200,'highpass',bus,.006); });
+}
+function hush(){ if (!hymn) return; const h = hymn; hymn = null; h.gain.setTargetAtTime(0,ac.currentTime,.25); setTimeout(() => h.disconnect(),2000); nextBar = 0; }
 let lastBoom = 0;
 const SOUND = {
   tap: t => bell(880,t,.09,.5,sfxBus),
@@ -500,10 +521,19 @@ const SOUND = {
   orb: t => bell(hz([76,79,81,84,88][Math.random()*5|0]),t,.12,1.2,sfxBus),
   close: t => [60,67,72,76].forEach(m => bell(hz(m),t,.09,2,sfxBus)),
   tick: (t,n) => { bell(hz(69+(10-n)),t,.16,.55,sfxBus); tone(110,t,.18,.16,sfxBus); },
-  boom: (t,v=1) => { const o = tone(120,t,.42*v,.7,sfxBus); o.frequency.setValueAtTime(120,t); o.frequency.exponentialRampToValueAtTime(34,t+.45); hiss(t,.2*v,.6,1400,160,'lowpass'); hiss(t+.3,.05*v,.9,5200,7600); },
+  /* 一朵烟花：炸开的脆响、打在胸口的重击、滚远的闷雷、落下的火星；手机喇叭放不出低音，所以重击加了一层中频 */
+  boom: (t,v=1,pan=0) => { let p = sfxBus; if (ac.createStereoPanner) { p = ac.createStereoPanner(); p.pan.value = pan; p.connect(sfxBus); }
+    const drop = (f0,f1,d,g,type) => { const o = tone(f0,t,g,d,p,type,.004); o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+d*.5); };
+    drop(170*rand(.85,1.15),36,1.1,.75*v,'sine'); drop(390*rand(.85,1.15),88,.42,.4*v,'triangle');
+    hiss(t,.6*v,.16,3800,900,'bandpass',p,.003); hiss(t,.62*v,1.3,1500,110,'lowpass',p,.008); hiss(t+.1,.26*v,2.8,480,70,'lowpass',p,.25);
+    if (crackBuf) { const c = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); c.buffer = crackBuf; c.playbackRate.value = rand(.8,1.25); f.type = 'highpass'; f.frequency.value = 1800; g.gain.value = .3*v; c.connect(f).connect(g).connect(p); c.start(t+.28); } },
+  whoosh: t => { hiss(t,.05,.95,500,2600); const o = tone(620,t,.018,.9,sfxBus,'sine',.3); o.frequency.setValueAtTime(620,t); o.frequency.exponentialRampToValueAtTime(1500,t+.9); },
+  /* 倒数最后三秒：一路推高 */
+  rise: t => { hiss(t,.2,3.05,300,7500,'bandpass',sfxBus,2.95); for (let i=0;i<22;i++) drum(t+3*(1-Math.pow(1-i/22,1.5)),.05+i*.011,sfxBus); },
   party: t => { [[60,64,67,72],[65,69,72,77],[67,71,74,79],[72,76,79,84]].forEach((c,i) => c.forEach(m => { tone(hz(m),t+i*.3,.07,i===3?2.6:.5,sfxBus,'triangle',.02); bell(hz(m+12),t+i*.3,.05,1.6,sfxBus); })); hiss(t+.9,.13,2.2,7000,3000,'highpass'); }
 };
-const play = (n,x) => { if (S.sfx && ac && ac.state==='running') SOUND[n](ac.currentTime+.01,x); };
+const play = (n,...x) => { if (S.sfx && ac && ac.state==='running') SOUND[n](ac.currentTime+.01,...x); };
+function celebrate(){ if (S.music && ac && ac.state==='running') anthem(ac.currentTime+.03); else play('party'); }
 
 /* ================= 画布 ================= */
 const sky = $('sky'), fx = $('fx'), kx = sky.getContext('2d'), fc = fx.getContext('2d');
@@ -622,14 +652,16 @@ function burst(x,y,kind,R){
   shape(kind,n).forEach(([vx,vy],i) => sparks.push({x,y,vx:vx*R*drag,vy:vy*R*drag,k:drag,g:line?16:kind==='willow'?58:42,age:0,
     life:(kind==='willow'?2.9:line?2.1:1.7)*rand(.8,1.1),c:pick(i%3?main:alt),s:rand(1.1,2.2),tail:kind==='willow'||kind==='palm'?.17:line?.02:.09,tw:i%2}));
   sparks.push({x,y,vx:0,vy:0,k:0,g:0,age:0,life:.35,c:main[0],s:R*.32,tail:0});
-  const now = performance.now(); if (now-lastBoom > 420) { lastBoom = now; play('boom',rand(.35,.8)*R/150); }
+  const now = performance.now(); if (now-lastBoom > 190) { lastBoom = now; play('boom',clamp(R/150,.5,1.25)*rand(.55,.9)*(grand>0 ? 1 : .6),clamp(x/W*2-1,-1,1)*.7); }
 }
 function launch(kind = nextKind(), x = rand(.14,.86)*W, y = rand(.1,.46)*H){
   const R = Math.min(W,H*.8,760)*rand(.24,.5);
-  rockets.push({x0:x+rand(-50,50),y0:H*.92,x1:clamp(x,R*.6,W-R*.6),y1:y,t:0,d:rand(.75,1.1),kind,R});
+  rockets.push({x0:x+rand(-50,50),y0:H*.92,x1:clamp(x,R*.6,W-R*.6),y1:y,t:0,d:rand(.75,1.1),kind,R}); if (Math.random()<.6) play('whoosh');
 }
 let show = false, nextShot = 0, grand = 0;
-function fireworks(big){ show = true; nextShot = .2; grand = big ? 11 : 0; if (big) { ['peony','heart','willow','star','double'].forEach((k,i) => after(i*260,() => launch(k,W*[.5,.24,.78,.7,.3][i],H*[.2,.32,.26,.42,.16][i]))); } }
+function fireworks(big){ show = true; nextShot = .2; grand = big ? 14 : 0; if (big) { after(ac && ac.state==='running' ? 0 : 400,celebrate);  // 声音刚启动时等一下
+  for (let i=0;i<7;i++) after(HYMN_BAR*(HYMN.length-1)*1000-950+i*60,() => launch(pick(['peony','heart','willow','double']),W*(.12+i*.127),H*rand(.12,.4)));  // 与主题曲最后的和弦同时绽放
+  ['peony','heart','willow','star','double'].forEach((k,i) => after(i*260,() => launch(k,W*[.5,.24,.78,.7,.3][i],H*[.2,.32,.26,.42,.16][i]))); } }
 
 /* 画一盏点亮的灯；x,y 为中心 */
 const pLamp = new Path2D(LAMP);
@@ -738,6 +770,7 @@ function go(name, quiet){
   [...$('windows').children].forEach((w,i) => w.classList.toggle('lit',i<STAGE[name])); $('windows').setAttribute('aria-label',`第 ${STAGE[name]} 阶段，共 4 个阶段`);
   mood = {start:.2,worry:.15,released:.25,wish:.35,gift:.4,letter:.25,night:.45,final:1,card:.6}[name];
   dustGoal = {start:34,night:46,final:30}[name] || 20;
+  if (name!=='final' && name!=='card') hush();
   if (name==='final') fireworks(!quiet); else if (name==='card') show = true; else show = false;
   if (name==='worry') paintWorries();
   if (name==='wish') paintWishes();
@@ -880,9 +913,9 @@ $('ignite').onclick = () => {
   const t0 = performance.now(); $('night').classList.add('counting');
   const tick = () => {
     const n = 10-Math.floor((performance.now()-t0)/1000);
-    if (n<=0) { go('final'); play('party'); return; }
+    if (n<=0) { go('final'); return; }
     if (n===left) return;
-    left = n; mood = .45+(10-n)*.055; $('num').innerHTML = `<b>${n}</b>`; play('tick',n);
+    left = n; mood = .45+(10-n)*.055; $('num').innerHTML = `<b>${n}</b>`; play('tick',n); if (n===3) play('rise');
     if (!calm) for (let i=0;i<10+(10-n)*7;i++) sparks.push({x:rand(0,W),y:rand(.04,.8)*H,vx:rand(-8,8),vy:rand(-20,-4),k:.3,g:0,age:-rand(0,.5),life:rand(1,2.6),c:pick(GOLD),s:rand(.8,2.2),tail:0,tw:1});
   };
   tick(); ticker = setInterval(tick,30);
